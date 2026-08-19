@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى سيرين | من أحمد ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+    --bg:#050507;
+    --pink:#ff668f;
+    --pink2:#d82f65;
+    --gold:#e4bd72;
+    --white:#fff;
+    --gray:#aaa1a8;
+    --glass:rgba(255,255,255,.055);
+    --border:rgba(255,255,255,.11);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:
+        radial-gradient(circle at 50% 0%,#32121e 0,transparent 32%),
+        radial-gradient(circle at 0 70%,#180b16 0,transparent 30%),
+        var(--bg);
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+}
+
+/* ===== INTRO ===== */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#050507;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transition:1s ease;
+}
+
+.loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-box{
+    animation:loaderIn 1.2s ease;
+}
+
+.loader-heart{
+    font-size:75px;
+    animation:pulse 1.3s infinite;
+    filter:drop-shadow(0 0 30px #ff4e7e);
+}
+
+.loader h2{
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+    margin-top:20px;
+}
+
+.loader p{
+    color:#777;
+    margin-top:8px;
+    font-size:13px;
+}
+
+@keyframes loaderIn{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.18)}
+}
+
+/* ===== BACKGROUND ===== */
+
+#particles{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    pointer-events:none;
+}
+
+.glow{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:rgba(255,50,110,.07);
+    filter:blur(90px);
+    pointer-events:none;
+    z-index:-4;
+}
+
+/* ===== NAVBAR ===== */
+
+.nav{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(94%,1000px);
+    padding:12px 18px;
+    border:1px solid var(--border);
+    background:rgba(7,6,9,.58);
+    backdrop-filter:blur(20px);
+    border-radius:60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:500;
+    box-shadow:0 15px 50px rgba(0,0,0,.3);
+}
+
+.brand{
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+}
+
+.brand span{
+    color:var(--pink);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#bbb;
+    text-decoration:none;
+    font-size:13px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.music-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);
+    color:white;
+    cursor:pointer;
+    font-size:17px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hero-content{
+    width:min(900px,92%);
+    position:relative;
+    z-index:5;
+}
+
+.eyebrow{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:30px;
+    opacity:0;
+    animation:up 1s 1s forwards;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(75px,15vw,170px);
+    line-height:.85;
+    background:
+        linear-gradient(
+            120deg,
+            #fff,
+            #ff9ab5,
+            #d83167,
+            #fff
+        );
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:
+        gradient 7s linear infinite,
+        up 1s 1.2s both;
+}
+
+@keyframes gradient{
+    to{background-position:300%}
+}
+
+.hero-sub{
+    margin:35px auto 0;
+    color:#bcb3ba;
+    line-height:2;
+    max-width:600px;
+    font-size:16px;
+    opacity:0;
+    animation:up 1s 1.5s forwards;
+}
+
+.hero-heart{
+    margin:35px auto;
+    font-size:45px;
+    animation:pulse 1.5s infinite;
+    filter:drop-shadow(0 0 25px rgba(255,70,120,.7));
+}
+
+.hero-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 32px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#c62f62,#ff668f);
+    color:white;
+    text-decoration:none;
+    box-shadow:0 15px 40px rgba(255,70,120,.22);
+    transition:.35s;
+    opacity:0;
+    animation:up 1s 1.8s forwards;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px) scale(1.02);
+    box-shadow:0 20px 55px rgba(255,70,120,.4);
+}
+
+.scroll{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#666;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+/* ===== SECTIONS ===== */
+
+section{
+    padding:130px 7%;
+}
+
+.section-head{
+    max-width:850px;
+    margin:0 auto 65px;
+    text-align:center;
+}
+
+.section-head small{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:11px;
+}
+
+.section-head h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,7vw,75px);
+    margin-top:10px;
+}
+
+.section-head p{
+    color:var(--gray);
+    line-height:2;
+    margin-top:15px;
+}
+
+/* ===== LETTER ===== */
+
+.letter{
+    width:min(900px,100%);
+    margin:auto;
+    padding:65px;
+    position:relative;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.025)
+        );
+    border:1px solid var(--border);
+    border-radius:35px;
+    backdrop-filter:blur(25px);
+    box-shadow:0 40px 100px rgba(0,0,0,.4);
+    overflow:hidden;
+}
+
+.letter:before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(255,70,120,.08);
+    filter:blur(70px);
+    top:-100px;
+    right:-100px;
+}
+
+.letter-top{
+    display:flex;
+    justify-content:space-between;
+    color:#777;
+    font-size:12px;
+    margin-bottom:45px;
+}
+
+.letter h3{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.letter h3 span{
+    color:var(--pink);
+}
+
+.letter-text{
+    color:#d2cbd0;
+    font-size:16px;
+    line-height:2.5;
+}
+
+.cursor{
+    border-left:2px solid var(--pink);
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{border-color:transparent}
+}
+
+/* ===== FEATURES ===== */
+
+.features{
+    width:min(1100px,100%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.feature{
+    min-height:280px;
+    padding:32px;
+    border-radius:28px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+    transition:.45s;
+}
+
+.feature:hover{
+    transform:translateY(-12px);
+    border-color:rgba(255,102,143,.35);
+}
+
+.feature-number{
+    position:absolute;
+    top:20px;
+    left:25px;
+    color:rgba(255,255,255,.08);
+    font-size:65px;
+    font-weight:900;
+}
+
+.feature-icon{
+    font-size:36px;
+    margin-bottom:25px;
+}
+
+.feature h3{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.feature p{
+    color:var(--gray);
+    line-height:2;
+    font-size:14px;
+}
+
+/* ===== QUOTE ===== */
+
+.big-quote{
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.big-quote-content{
+    max-width:1000px;
+}
+
+.big-quote h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,7vw,80px);
+    line-height:1.35;
+}
+
+.big-quote h2 span{
+    color:var(--pink);
+}
+
+.big-quote p{
+    color:#777;
+    margin-top:25px;
+}
+
+/* ===== SECRET ===== */
+
+.secret-box{
+    width:min(700px,100%);
+    margin:auto;
+    text-align:center;
+    padding:55px 30px;
+    border-radius:30px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+}
+
+.secret-box h3{
+    font-family:'Playfair Display',serif;
+    font-size:35px;
+}
+
+.secret-box p{
+    color:#888;
+    margin:15px 0 30px;
+}
+
+.secret-btn{
+    border:1px solid rgba(255,102,143,.4);
+    color:white;
+    background:rgba(255,70,120,.08);
+    padding:14px 25px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.secret-btn:hover{
+    background:rgba(255,70,120,.2);
+}
+
+.secret-message{
+    max-height:0;
+    overflow:hidden;
+    transition:1s;
+}
+
+.secret-message.open{
+    max-height:300px;
+    margin-top:30px;
+}
+
+.secret-message p{
+    color:#ddd;
+    line-height:2.3;
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(15px);
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+    padding:20px;
+}
+
+.modal.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-content{
+    width:min(550px,100%);
+    background:#100a10;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:30px;
+    padding:45px 30px;
+    text-align:center;
+    box-shadow:0 30px 100px #000;
+    transform:scale(.85);
+    transition:.4s;
+}
+
+.modal.show .modal-content{
+    transform:scale(1);
+}
+
+.modal-heart{
+    font-size:60px;
+}
+
+.modal h2{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+    margin:15px 0;
+}
+
+.modal p{
+    color:#aaa;
+    line-height:2;
+}
+
+.close{
+    margin-top:25px;
+    padding:11px 25px;
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    padding:90px 20px 40px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.07);
+}
+
+.footer-name{
+    font-family:'Playfair Display',serif;
+    font-size:45px;
+    cursor:pointer;
+}
+
+.footer-name span{
+    color:var(--pink);
+}
+
+.footer-line{
+    width:60px;
+    height:1px;
+    background:var(--gold);
+    margin:25px auto;
+}
+
+footer p{
+    color:#666;
+    font-size:12px;
+}
+
+/* ===== FLOATING ===== */
+
+.floating{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    z-index:1000;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    to{
+        transform:
+            translateY(-110vh)
+            translateX(var(--move))
+            rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===== REVEAL ===== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(45px);
+    transition:1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes up{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:800px){
+
+    .nav{
+        top:10px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:82px;
+    }
+
+    section{
+        padding:90px 6%;
+    }
+
+    .letter{
+        padding:35px 23px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .big-quote{
+        min-height:55vh;
+    }
+}
+
+@media(max-width:420px){
+
+    .hero h1{
+        font-size:70px;
+    }
+
+    .hero-sub{
+        font-size:14px;
+    }
+
+    .section-head h2{
+        font-size:43px;
+    }
+
+    .footer-name{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="loader" id="loader">
+    <div class="loader-box">
+        <div class="loader-heart">♥</div>
+        <h2>إلى سيرين</h2>
+        <p>هناك شيء صغير أريد أن أقوله...</p>
+    </div>
+</div>
+
+<div id="particles"></div>
+<div class="glow" id="glow"></div>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="brand">A<span>♥</span>S</div>
+
+    <div class="nav-links">
+        <a href="#letter">الرسالة</a>
+        <a href="#moments">تفاصيل</a>
+        <a href="#secret">المفاجأة</a>
+    </div>
+
+    <button class="music-btn" id="musicBtn">♪</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            SOMETHING MADE ESPECIALLY FOR YOU
+        </div>
+
+        <h1>سيرين</h1>
+
+        <div class="hero-heart">♥</div>
+
+        <p class="hero-sub">
+            مش كل حاجة حلوة في الحياة بتحتاج تفسير...
+            أحيانًا وجود شخص معين لوحده بيكون كفاية
+            يخلي الدنيا أجمل.
+        </p>
+
+        <a href="#letter" class="hero-btn">
+            اكتشفي الرسالة
+            <span>↓</span>
+        </a>
+
+    </div>
+
+    <div class="scroll">SCROLL</div>
+
+</header>
+
+<!-- LETTER -->
+<section id="letter">
+
+    <div class="section-head reveal">
+        <small>A LETTER FROM AHMED</small>
+        <h2>إلى سيرين</h2>
+        <p>بعض الكلام مكانه القلب قبل الورق.</p>
+    </div>
+
+    <div class="letter reveal">
+
+        <div class="letter-top">
+            <span>19 • 08 • 2026</span>
+            <span>♥</span>
+        </div>
+
+        <h3>عزيزتي <span>سيرين...</span></h3>
+
+        <div class="letter-text" id="typedText"></div>
+
+    </div>
+
+</section>
+
+<!-- DETAILS -->
+<section id="moments">
+
+    <div class="section-head reveal">
+        <small>WHY YOU</small>
+        <h2>ليه إنتِ؟</h2>
+        <p>يمكن مفيش إجابة واحدة...</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature reveal">
+            <div class="feature-number">01</div>
+            <div class="feature-icon">✨</div>
+            <h3>وجودك مختلف</h3>
+            <p>
+                في ناس وجودها عادي،
+                وفي ناس مجرد ما تظهر
+                الجو كله بيتغير.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-number">02</div>
+            <div class="feature-icon">🌙</div>
+            <h3>التفاصيل الصغيرة</h3>
+            <p>
+                أحيانًا أبسط التفاصيل
+                هي اللي بتفضل في الذاكرة
+                أكتر من أي حاجة تانية.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-number">03</div>
+            <div class="feature-icon">❤️</div>
+            <h3>مكان مختلف</h3>
+            <p>
+                مش كل شخص بياخد مكان
+                في القلب من غير ما يحاول...
+                وإنتِ ليكي مكانك الخاص.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUOTE -->
+<section class="big-quote">
+
+    <div class="big-quote-content reveal">
+
+        <h2>
+            "مش لازم أقول
+            <span>كل حاجة...</span>
+            كفاية إنك عارفة
+            إنك مميزة."
+        </h2>
+
+        <p>— أحمد</p>
+
+    </div>
+
+</section>
+
+<!-- SECRET -->
+<section id="secret">
+
+    <div class="section-head reveal">
+
+        <small>ONE LAST THING</small>
+
+        <h2>في حاجة مخبيها</h2>
+
+        <p>
+            بس مش هتظهر غير لما تدوسي.
+        </p>
+
+    </div>
+
+    <div class="secret-box reveal">
+
+        <h3>🔐 سر صغير</h3>
+
+        <p>متأكدة إنك عايزة تعرفي؟</p>
+
+        <button class="secret-btn" id="secretBtn">
+            افتحي السر ♥
+        </button>
+
+        <div class="secret-message" id="secretMessage">
+
+            <p>
+                الحقيقة إن الموقع ده كله مجرد طريقة
+                بسيطة أقول بيها حاجة واحدة...
+                <br><br>
+
+                <strong>
+                    سيرين، إنتِ شخص مميز جدًا بالنسبة لي. ❤️
+                </strong>
+
+                <br><br>
+
+                — أحمد
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-name">
+        من <span>أحمد</span> إلى <span>سيرين</span>
+    </div>
+
+    <div class="footer-line"></div>
+
+    <p>
+        Made with code, stars & a little bit of heart.
+    </p>
+
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heart">❤️</div>
+
+        <h2>سيرين</h2>
+
+        <p>
+            لو وصلتي لحد هنا...
+            فمعنى كده إنك شوفتي كل حاجة.
+            <br><br>
+
+            بس في حاجة واحدة أهم من كل الكلام:
+            <br>
+
+            <strong>خليكِ دايمًا مبسوطة.</strong>
+        </p>
+
+        <button class="close" id="closeModal">
+            إغلاق
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* INTRO */
+window.addEventListener("load",()=>{
+    setTimeout(()=>{
+        document.getElementById("loader").classList.add("hide");
+    },1800);
+});
+
+/* TYPEWRITER */
+const message = `
+يمكن الكلام ده مش سهل يتقال في رسالة عادية،
+وعشان كده حبيت أعمل حاجة مختلفة.
+
+سيرين...
+
+مش عارف إمتى بالضبط بدأت أشوفك بشكل مختلف،
+ولا إمتى وجودك بقى له معنى عندي.
+
+بس اللي أعرفه إن في أشخاص بنقابلهم
+وبننسى إننا قابلناهم أصلًا...
+
+وفي أشخاص بيتركوا أثر.
+
+وإنتِ من الأشخاص اللي وجودهم له أثر.
+
+يمكن الموقع ده كله مجرد شوية كود،
+ألوان،
+نجوم،
+وقلوب...
+
+لكن وراه شخص اسمه أحمد
+كان عايز يعمل حاجة مخصوص ليكي.
+
+فلو في حاجة واحدة عايزك تفتكريها
+من كل الموقع ده:
+
+إنتِ شخص مميز.
+❤️
+`;
+
+let index=0;
+
+function typeText(){
+
+    const element=document.getElementById("typedText");
+
+    if(index<message.length){
+
+        element.innerHTML=
+            message
+            .substring(0,index+1)
+            .replace(/\n/g,"<br>")
+            +'<span class="cursor"></span>';
+
+        index++;
+
+        setTimeout(typeText,32);
+
+    }else{
+
+        element.innerHTML=
+            message.replace(/\n/g,"<br>");
+
+    }
+}
+
+setTimeout(typeText,2500);
+
+/* SCROLL REVEAL */
+const revealElements=
+    document.querySelectorAll(".reveal");
+
+function reveal(){
+
+    revealElements.forEach(element=>{
+
+        if(
+            element.getBoundingClientRect().top
+            <
+            window.innerHeight-90
+        ){
+            element.classList.add("show");
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll",reveal);
+setTimeout(reveal,100);
+
+/* STARS */
+const particles=
+    document.getElementById("particles");
+
+for(let i=0;i<70;i++){
+
+    const star=
+        document.createElement("span");
+
+    star.style.position="absolute";
+    star.style.width=
+        Math.random()*2+1+"px";
+
+    star.style.height=star.style.width;
+    star.style.borderRadius="50%";
+    star.style.background="white";
+
+    star.style.opacity=
+        Math.random()*.6+.1;
+
+    star.style.left=
+        Math.random()*100+"%";
+
+    star.style.top=
+        Math.random()*100+"%";
+
+    star.style.animation=
+        `star ${2+Math.random()*4}s infinite alternate`;
+
+    particles.appendChild(star);
+}
+
+const starStyle=
+    document.createElement("style");
+
+starStyle.innerHTML=`
+@keyframes star{
+    from{
+        opacity:.1;
+        transform:scale(.7);
+    }
+    to{
+        opacity:.8;
+        transform:scale(1.4);
+    }
+}`;
+
+document.head.appendChild(starStyle);
+
+/* MOUSE GLOW */
+const glow=
+    document.getElementById("glow");
+
+document.addEventListener("mousemove",e=>{
+
+    glow.style.left=
+        e.clientX-175+"px";
+
+    glow.style.top=
+        e.clientY-175+"px";
+
+});
+
+/* FLOATING HEARTS */
+function createFloating(){
+
+    const heart=
+        document.createElement("div");
+
+    heart.className="floating";
+
+    heart.innerHTML=
+        Math.random()>.4 ? "♥" : "✦";
+
+    heart.style.left=
+        Math.random()*100+"vw";
+
+    heart.style.color=
+        Math.random()>.5
+        ? "#ff668f"
+        : "#e4bd72";
+
+    heart.style.fontSize=
+        10+Math.random()*18+"px";
+
+    heart.style.opacity=
+        .25+Math.random()*.55;
+
+    heart.style.setProperty(
+        "--move",
+        (Math.random()*150-75)+"px"
+    );
+
+    heart.style.animationDuration=
+        6+Math.random()*7+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },14000);
+}
+
+setInterval(createFloating,800);
+
+/* SECRET */
+const secretBtn=
+    document.getElementById("secretBtn");
+
+const secretMessage=
+    document.getElementById("secretMessage");
+
+secretBtn.addEventListener("click",()=>{
+
+    secretMessage.classList.toggle("open");
+
+    secretBtn.innerHTML=
+        secretMessage.classList.contains("open")
+        ? "❤️ السر ظهر"
+        : "افتحي السر ♥";
+
+});
+
+/* MODAL */
+const modal=
+    document.getElementById("modal");
+
+const closeModal=
+    document.getElementById("closeModal");
+
+document
+    .querySelector(".footer-name")
+    .addEventListener("click",()=>{
+        modal.classList.add("show");
+    });
+
+closeModal.addEventListener("click",()=>{
+    modal.classList.remove("show");
+});
+
+modal.addEventListener("click",e=>{
+
+    if(e.target===modal){
+        modal.classList.remove("show");
+    }
+
+});
+
+/* MUSIC */
+const musicBtn=
+    document.getElementById("musicBtn");
+
+let audio=new Audio();
+audio.loop=true;
+
+let playing=false;
+
+musicBtn.addEventListener("click",()=>{
+
+    if(!audio.src){
+
+        alert(
+            "أضف ملف music.mp3 بجانب index.html ثم فعّل audio.src داخل الكود ❤️"
+        );
+
+        return;
+    }
+
+    if(!playing){
+
+        audio.play();
+        musicBtn.innerHTML="❚❚";
+        playing=true;
+
+    }else{
+
+        audio.pause();
+        musicBtn.innerHTML="♪";
+        playing=false;
+
+    }
+
+});
+
+/* CLICK HEARTS */
+document.addEventListener("click",e=>{
+
+    if(
+        e.target.closest("button") ||
+        e.target.closest("a")
+    ) return;
+
+    for(let i=0;i<6;i++){
+
+        const heart=
+            document.createElement("div");
+
+        heart.innerHTML=
+            i%2 ? "♥" : "✦";
+
+        heart.style.position="fixed";
+        heart.style.left=e.clientX+"px";
+        heart.style.top=e.clientY+"px";
+        heart.style.color="#ff668f";
+        heart.style.fontSize=
+            12+Math.random()*15+"px";
+        heart.style.pointerEvents="none";
+        heart.style.zIndex="99999";
+
+        const x=
+            (Math.random()-.5)*150;
+
+        const y=
+            -50-Math.random()*130;
+
+        heart.animate(
+
+            [
+                {
+                    transform:
+                        "translate(0,0) scale(1)",
+                    opacity:1
+                },
+                {
+                    transform:
+                        `translate(${x}px,${y}px) scale(.2)`,
+                    opacity:0
+                }
+            ],
+
+            {
+                duration:
+                    900+Math.random()*500,
+                easing:
+                    "cubic-bezier(.2,.8,.2,1)"
+            }
+
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },1500);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
